@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+    <title>Validação Personalizada</title>
+</head>
+<body>
+    % if (typeof listaErros !== 'undefined' && listaErros.length > 0) { %>
+    <ul>
+        <% listaErros.forEach(function(erro) { %>
+            <li style="color: red;"><%= erro.msg %></li>
+        <% }); %>
+    </ul>
+<% } %>
+
+<% if (resultado) { %>
+    <div style="border: 1px solid #ccc; padding: 10px; margin-top: 20px;">
+        <h2>Resultado do Processamento:</h2>
+        <p><strong>Nome do Vendedor:</strong> <%= resultado.nome %></p>
+        <p><strong>CPF:</strong> <%= resultado.cpf %></p>
+        <p><strong>Valor da Venda:</strong> <%= resultado.valorVenda %></p>
+        <p><strong>Percentual de Comissão Aplicado:</strong> <%= resultado.percentual %></p>
+        <p><strong>Valor total a receber (Comissão):</strong> <%= resultado.valorComissao %></p>
+    </div>
+<% } %>
+
+    <form method="post" action="/index">
+        <label for="nome">Nome:</label>
+        <input type="text" name="nome" id="nome" value="<%= campos.nome %>" class="<%= cssErro.nome %>">
+        <span><%= msgErro.nome %></span>
+
+        <br>
+        <label for="email">E-mail:</label>
+        <input type="text" name="email" id="email" value="<%= campos.email  %>" class="<%= cssErro.email %>">
+        <span><%= msgErro.email %></span>   
+
+        <br>
+        <label for="cpf">CPF:</label>
+        <input type="text" name="cpf" id="cpf" value="<%= campos.cpf %>" class="<%= cssErro.cpf %>">
+        <div><%= msgErro.cpf %></div>
+
+        <br>
+        <input type="submit" value="Enviar">
+    </form>
+
+    <% if(resultado){%>
+        <h2>Resutados:</h2>
+        <p>Nome: <%= resultado.nome %>  </p>
+        <p>e-mail: <%= resultado.email %> </p>
+        <p>CNPJ: <%= resultado.cnpj%> </p>
+    <% }else{%>
+        <h2>Não temos retorno</h2>
+    <% }%>
+</body>
+</html>
